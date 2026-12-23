@@ -1,0 +1,107 @@
+{
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "reference_performance_experiments": "not executed",
+  "linux_validation": "executed; inspect each command",
+  "commands": [
+    {
+      "command": [
+        "/home/student/os-week-4/.venv/bin/python",
+        "benchmark/build.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 0.7375170889999936
+    },
+    {
+      "command": [
+        "/home/student/os-week-4/.venv/bin/python",
+        "benchmark/build.py",
+        "--baseline"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 0.19058291399994687
+    },
+    {
+      "command": [
+        "make",
+        "matmul_process"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "make: 'matmul_process' is up to date.\n",
+      "stderr": "",
+      "duration_s": 0.004910968999979559
+    },
+    {
+      "command": [
+        "/home/student/os-week-4/.venv/bin/python",
+        "-W",
+        "ignore::DeprecationWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "tests_run": 38,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 2,
+      "passed": 36,
+      "stdout": "",
+      "stderr": "test_bad_measurements (test_runner.RunnerTests.test_bad_measurements) ... ok\ntest_complete_run_and_checksum_rejection (test_runner.RunnerTests.test_complete_run_and_checksum_rejection) ... ok\ntest_config (test_runner.RunnerTests.test_config) ... ok\ntest_cpu_guard (test_runner.RunnerTests.test_cpu_guard) ... ok\ntest_execution (test_runner.RunnerTests.test_execution) ... ok\ntest_parse (test_runner.RunnerTests.test_parse) ... ok\ntest_run_records_and_baseline_blocking (test_runner.RunnerTests.test_run_records_and_baseline_blocking) ... ok\ntest_unavailable_probe (test_runner.RunnerTests.test_unavailable_probe) ... ok\ntest_validation (test_runner.RunnerTests.test_validation) ... ok\ntest_common_baseline_intensity_and_recommendation (test_stabilization.StabilizationTests.test_common_baseline_intensity_and_recommendation) ... ok\ntest_memory_limit_preflight (test_stabilization.StabilizationTests.test_memory_limit_preflight) ... ok\ntest_missing_raw_invalid_task_and_checksum (test_stabilization.StabilizationTests.test_missing_raw_invalid_task_and_checksum) ... ok\ntest_official_binary_mismatch (test_stabilization.StabilizationTests.test_official_binary_mismatch) ... ok\ntest_pilot_estimates_and_rejections (test_stabilization.StabilizationTests.test_pilot_estimates_and_rejections) ... ok\ntest_portable_results_and_analysis (test_stabilization.StabilizationTests.test_portable_results_and_analysis) ... ok\ntest_prerequisite_cpu_affinity_and_identity (test_stabilization.StabilizationTests.test_prerequisite_cpu_affinity_and_identity) ... ok\ntest_process_pilot (test_stabilization.StabilizationTests.test_process_pilot) ... ok\ntest_binary_identity_and_sanitizer_markers (test_suite.SuiteTests.test_binary_identity_and_sanitizer_markers) ... ok\ntest_budget_exhaustion (test_suite.SuiteTests.test_budget_exhaustion) ... ERROR\ntest_invalid_config (test_suite.SuiteTests.test_invalid_config) ... ok\ntest_official_grid_validation (test_suite.SuiteTests.test_official_grid_validation) ... ok\ntest_perf_unavailable (test_suite.SuiteTests.test_perf_unavailable) ... ok\ntest_plan (test_suite.SuiteTests.test_plan) ... ok\ntest_process_and_extension_parsing (test_suite.SuiteTests.test_process_and_extension_parsing) ... ok\ntest_profiles (test_suite.SuiteTests.test_profiles) ... ok\ntest_resume_and_failed_recovery (test_suite.SuiteTests.test_resume_and_failed_recovery) ... ERROR\ntest_runtime_estimate (test_suite.SuiteTests.test_runtime_estimate) ... ok\ntest_statistics_and_baselines (test_suite.SuiteTests.test_statistics_and_baselines) ... ok\ntest_template_import (test_suite.SuiteTests.test_template_import) ... ok\ntest_allocation_failure (test_workloads.WorkloadTests.test_allocation_failure) ... ok\ntest_invalid_arguments (test_workloads.WorkloadTests.test_invalid_arguments) ... ok\ntest_iterations (test_workloads.WorkloadTests.test_iterations) ... ok\ntest_matrix_process_adapter (test_workloads.WorkloadTests.test_matrix_process_adapter) ... ok\ntest_startup_modes (test_workloads.WorkloadTests.test_startup_modes) ... ok\ntest_timeout_descendants_gone (test_workloads.WorkloadTests.test_timeout_descendants_gone) ... ok\ntest_timeout_process_group (test_workloads.WorkloadTests.test_timeout_process_group) ... ok\ntest_uneven_and_single_worker (test_workloads.WorkloadTests.test_uneven_and_single_worker) ... ok\ntest_worker_creation_and_child_failure (test_workloads.WorkloadTests.test_worker_creation_and_child_failure) ... ok\n\n======================================================================\nERROR: test_budget_exhaustion (test_suite.SuiteTests.test_budget_exhaustion)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/student/os-week-4/benchmark/test_suite.py\", line 138, in test_budget_exhaustion\n    self.assertEqual(runner.run_suite(c,out),1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student/os-week-4/benchmark/runner.py\", line 541, in run_suite\n    raise ValueError('Mismatched or sanitizer-instrumented binary: ' + adapter[key])\nValueError: Mismatched or sanitizer-instrumented binary: ./extension/workload\n\n======================================================================\nERROR: test_resume_and_failed_recovery (test_suite.SuiteTests.test_resume_and_failed_recovery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/student/os-week-4/benchmark/test_suite.py\", line 103, in test_resume_and_failed_recovery\n    self.assertEqual(runner.run_suite(c,out),1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/student/os-week-4/benchmark/runner.py\", line 541, in run_suite\n    raise ValueError('Mismatched or sanitizer-instrumented binary: ' + adapter[key])\nValueError: Mismatched or sanitizer-instrumented binary: ./extension/workload\n\n----------------------------------------------------------------------\nRan 38 tests in 4.175s\n\nFAILED (errors=2)\n",
+      "duration_s": 5.93108251700005
+    },
+    {
+      "command": [
+        "/home/student/os-week-4/.venv/bin/python",
+        "-W",
+        "ignore::DeprecationWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_workloads.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": 9,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0,
+      "passed": 7,
+      "stdout": "",
+      "stderr": "test_allocation_failure (test_workloads.WorkloadTests.test_allocation_failure) ... skipped 'ASan reserves a large virtual address space'\ntest_invalid_arguments (test_workloads.WorkloadTests.test_invalid_arguments) ... ok\ntest_iterations (test_workloads.WorkloadTests.test_iterations) ... ok\ntest_matrix_process_adapter (test_workloads.WorkloadTests.test_matrix_process_adapter) ... ok\ntest_startup_modes (test_workloads.WorkloadTests.test_startup_modes) ... ok\ntest_timeout_descendants_gone (test_workloads.WorkloadTests.test_timeout_descendants_gone) ... ok\ntest_timeout_process_group (test_workloads.WorkloadTests.test_timeout_process_group) ... ok\ntest_uneven_and_single_worker (test_workloads.WorkloadTests.test_uneven_and_single_worker) ... ok\ntest_worker_creation_and_child_failure (test_workloads.WorkloadTests.test_worker_creation_and_child_failure) ... skipped 'Fault injection uses LD_PRELOAD without ASan'\n\n----------------------------------------------------------------------\nRan 9 tests in 2.770s\n\nOK (skipped=2)\n",
+      "duration_s": 2.848681966000072
+    }
+  ],
+  "git_merge": "pending if .git is still read-only; see main_snapshot.json"
+}

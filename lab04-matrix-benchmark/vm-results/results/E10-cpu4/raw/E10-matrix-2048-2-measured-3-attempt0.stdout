@@ -1,0 +1,7 @@
+matrix_size=2048
+threads=2
+checksum=4142fdf5b5222325
+elapsed_s=7.132299
+cpu_s=14.123615
+voluntary_switches=1
+involuntary_switches=79

@@ -1,0 +1,11 @@
+matrix_size=65
+workers=8
+checksum=09284bcb8d0d3932
+elapsed_s=0.000977
+parent_cpu_s=0.000873
+child_cpu_s=0.001420
+cpu_s=0.002293
+voluntary_switches=10
+involuntary_switches=0
+parent_peak_rss_kib=13244
+largest_child_peak_rss_kib=256

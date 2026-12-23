@@ -1,0 +1,107 @@
+{
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "reference_performance_experiments": "not executed",
+  "linux_validation": "executed; inspect each command",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "benchmark/build.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 0.364771262999966
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "benchmark/build.py",
+        "--baseline"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 0.20323872399967513
+    },
+    {
+      "command": [
+        "make",
+        "matmul_process"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "make: 'matmul_process' is up to date.\n",
+      "stderr": "",
+      "duration_s": 0.0035738319993470213
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-W",
+        "ignore::DeprecationWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "tests_run": 20,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 2,
+      "passed": 18,
+      "stdout": "",
+      "stderr": "test_bad_measurements (test_runner.RunnerTests.test_bad_measurements) ... ok\ntest_complete_run_and_checksum_rejection (test_runner.RunnerTests.test_complete_run_and_checksum_rejection) ... ok\ntest_config (test_runner.RunnerTests.test_config) ... ok\ntest_cpu_guard (test_runner.RunnerTests.test_cpu_guard) ... ok\ntest_execution (test_runner.RunnerTests.test_execution) ... ok\ntest_parse (test_runner.RunnerTests.test_parse) ... ok\ntest_run_records_and_baseline_blocking (test_runner.RunnerTests.test_run_records_and_baseline_blocking) ... ok\ntest_unavailable_probe (test_runner.RunnerTests.test_unavailable_probe) ... ok\ntest_validation (test_runner.RunnerTests.test_validation) ... ok\ntest_stabilization (unittest.loader._FailedTest.test_stabilization) ... ERROR\ntest_suite (unittest.loader._FailedTest.test_suite) ... ERROR\ntest_allocation_failure (test_workloads.WorkloadTests.test_allocation_failure) ... ok\ntest_invalid_arguments (test_workloads.WorkloadTests.test_invalid_arguments) ... ok\ntest_iterations (test_workloads.WorkloadTests.test_iterations) ... ok\ntest_matrix_process_adapter (test_workloads.WorkloadTests.test_matrix_process_adapter) ... ok\ntest_startup_modes (test_workloads.WorkloadTests.test_startup_modes) ... ok\ntest_timeout_descendants_gone (test_workloads.WorkloadTests.test_timeout_descendants_gone) ... ok\ntest_timeout_process_group (test_workloads.WorkloadTests.test_timeout_process_group) ... ok\ntest_uneven_and_single_worker (test_workloads.WorkloadTests.test_uneven_and_single_worker) ... ok\ntest_worker_creation_and_child_failure (test_workloads.WorkloadTests.test_worker_creation_and_child_failure) ... ok\n\n======================================================================\nERROR: test_stabilization (unittest.loader._FailedTest.test_stabilization)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_stabilization\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/home/student/os-week-4/benchmark/test_stabilization.py\", line 9, in <module>\n    import analyze\n  File \"/home/student/os-week-4/benchmark/analyze.py\", line 6, in <module>\n    import matplotlib\nModuleNotFoundError: No module named 'matplotlib'\n\n\n======================================================================\nERROR: test_suite (unittest.loader._FailedTest.test_suite)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_suite\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 394, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/loader.py\", line 337, in _get_module_from_name\n    __import__(name)\n  File \"/home/student/os-week-4/benchmark/test_suite.py\", line 8, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n\n\n----------------------------------------------------------------------\nRan 20 tests in 3.289s\n\nFAILED (errors=2)\n",
+      "duration_s": 3.59408643200004
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-W",
+        "ignore::DeprecationWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_workloads.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": 9,
+      "skipped": 2,
+      "failures": 0,
+      "errors": 0,
+      "passed": 7,
+      "stdout": "",
+      "stderr": "test_allocation_failure (test_workloads.WorkloadTests.test_allocation_failure) ... skipped 'ASan reserves a large virtual address space'\ntest_invalid_arguments (test_workloads.WorkloadTests.test_invalid_arguments) ... ok\ntest_iterations (test_workloads.WorkloadTests.test_iterations) ... ok\ntest_matrix_process_adapter (test_workloads.WorkloadTests.test_matrix_process_adapter) ... ok\ntest_startup_modes (test_workloads.WorkloadTests.test_startup_modes) ... ok\ntest_timeout_descendants_gone (test_workloads.WorkloadTests.test_timeout_descendants_gone) ... ok\ntest_timeout_process_group (test_workloads.WorkloadTests.test_timeout_process_group) ... ok\ntest_uneven_and_single_worker (test_workloads.WorkloadTests.test_uneven_and_single_worker) ... ok\ntest_worker_creation_and_child_failure (test_workloads.WorkloadTests.test_worker_creation_and_child_failure) ... skipped 'Fault injection uses LD_PRELOAD without ASan'\n\n----------------------------------------------------------------------\nRan 9 tests in 6.103s\n\nOK (skipped=2)\n",
+      "duration_s": 6.363808097000401
+    }
+  ],
+  "git_merge": "pending if .git is still read-only; see main_snapshot.json"
+}

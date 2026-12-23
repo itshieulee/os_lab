@@ -1,0 +1,53 @@
+{
+  "status": "requires evidence review",
+  "direct_measurements": [
+    "summary.csv",
+    "valid_runs.csv",
+    "failures.csv"
+  ],
+  "optimal_worker_limit": "Minimum median among tested configurations; IQR overlap may make differences inconclusive",
+  "hypotheses": [
+    {
+      "hypothesis": "Larger workloads amortize worker creation overhead",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    },
+    {
+      "hypothesis": "Compute and memory workloads scale differently",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    },
+    {
+      "hypothesis": "Memory bandwidth saturates before all logical CPUs are utilized",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    },
+    {
+      "hypothesis": "Oversubscription reduces parallel efficiency",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    },
+    {
+      "hypothesis": "Thread/process differences depend on workload",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    },
+    {
+      "hypothesis": "Optimal workers depend on CPU allocation and workload",
+      "supported": "not assessed",
+      "evidence": [],
+      "interpretation": null,
+      "limitations": "Requires matched reference-machine trials and inspection of variability/counters"
+    }
+  ]
+}

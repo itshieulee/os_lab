@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "profile": "smoke",
+  "reference_machine_id": "group-reference-i5-1135G7",
+  "expected_vcpus": 4,
+  "repetitions": 1,
+  "warmups": 0,
+  "timeout_s": 30,
+  "runtime_budget_s": 60,
+  "memory_budget_mib": 1024,
+  "seed": 42,
+  "resume": false,
+  "perf": false,
+  "affinity": null,
+  "compiler": "gcc",
+  "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+  "adapters": {
+    "extension": {
+      "kind": "extension",
+      "binary": "./extension/workload",
+      "baseline_binary": "./extension/workload",
+      "cpu_time_scope": "parent plus waited-for children; computation interval"
+    }
+  },
+  "cases": [
+    {
+      "id": "triad-65-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 65,
+      "workers": [
+        1,
+        4
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-65-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 65,
+      "workers": [
+        1,
+        4
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "workers": [
+        1,
+        4
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "workers": [
+        1,
+        4
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-65-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 65,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 1,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "startup-65-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "seq",
+      "workers": [
+        1
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-seq-1-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "backend": "seq",
+      "workers": [
+        1
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "independent"
+    },
+    {
+      "id": "startup-65-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "pthread",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-pthread-1-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "backend": "pthread",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "independent"
+    },
+    {
+      "id": "startup-65-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "fork",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65-fork-1-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65,
+      "backend": "fork",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 3,
+      "iterations": 1,
+      "chain": "independent"
+    }
+  ],
+  "attachments": {}
+}

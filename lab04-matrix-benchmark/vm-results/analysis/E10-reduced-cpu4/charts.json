@@ -1,0 +1,16 @@
+{
+  "official_elapsed": "unavailable: no complete compatible measurements",
+  "speedup": "generated",
+  "common_sequential_speedup": "unavailable: no complete compatible measurements",
+  "efficiency": "generated",
+  "thread_process": "generated",
+  "memory_bandwidth": "unavailable: no complete compatible measurements",
+  "working_set_float": "unavailable: no complete compatible measurements",
+  "working_set_matrix": "generated",
+  "arithmetic_intensity": "unavailable: no complete compatible measurements",
+  "cpu_utilization": "generated",
+  "voluntary_switches": "generated",
+  "involuntary_switches": "generated",
+  "creation_overhead": "unavailable: no complete compatible measurements",
+  "roofline": "not generated: no compatible measured DRAM bandwidth and compute ceiling"
+}

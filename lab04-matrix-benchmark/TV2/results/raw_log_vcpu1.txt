@@ -1,0 +1,115 @@
+=== VM INFO ===
+vcpu=1
+matrix_size=1536
+
+--- vcpu=1 threads=1 ---
+vcpu=1 run=1
+matrix_size=1536
+threads=1
+checksum=b93dafc2091a2325
+elapsed_s=4.529562
+cpu_s=2.828905
+voluntary_switches=0
+involuntary_switches=284
+
+vcpu=1 run=2
+matrix_size=1536
+threads=1
+checksum=b93dafc2091a2325
+elapsed_s=4.733825
+cpu_s=2.912281
+voluntary_switches=0
+involuntary_switches=297
+
+vcpu=1 run=3
+matrix_size=1536
+threads=1
+checksum=b93dafc2091a2325
+elapsed_s=5.541822
+cpu_s=3.378068
+voluntary_switches=0
+involuntary_switches=363
+
+--- vcpu=1 threads=2 ---
+vcpu=1 run=1
+matrix_size=1536
+threads=2
+checksum=b93dafc2091a2325
+elapsed_s=4.617742
+cpu_s=2.800691
+voluntary_switches=2
+involuntary_switches=310
+
+vcpu=1 run=2
+matrix_size=1536
+threads=2
+checksum=b93dafc2091a2325
+elapsed_s=4.485094
+cpu_s=2.861794
+voluntary_switches=2
+involuntary_switches=317
+
+vcpu=1 run=3
+matrix_size=1536
+threads=2
+checksum=b93dafc2091a2325
+elapsed_s=4.576067
+cpu_s=2.974664
+voluntary_switches=2
+involuntary_switches=342
+
+--- vcpu=1 threads=4 ---
+vcpu=1 run=1
+matrix_size=1536
+threads=4
+checksum=b93dafc2091a2325
+elapsed_s=4.351458
+cpu_s=2.803940
+voluntary_switches=2
+involuntary_switches=312
+
+vcpu=1 run=2
+matrix_size=1536
+threads=4
+checksum=b93dafc2091a2325
+elapsed_s=4.346147
+cpu_s=2.906694
+voluntary_switches=2
+involuntary_switches=317
+
+vcpu=1 run=3
+matrix_size=1536
+threads=4
+checksum=b93dafc2091a2325
+elapsed_s=4.346655
+cpu_s=2.978036
+voluntary_switches=4
+involuntary_switches=322
+
+--- vcpu=1 threads=8 ---
+vcpu=1 run=1
+matrix_size=1536
+threads=8
+checksum=b93dafc2091a2325
+elapsed_s=4.100926
+cpu_s=2.925059
+voluntary_switches=2
+involuntary_switches=319
+
+vcpu=1 run=2
+matrix_size=1536
+threads=8
+checksum=b93dafc2091a2325
+elapsed_s=4.243150
+cpu_s=2.982492
+voluntary_switches=3
+involuntary_switches=321
+
+vcpu=1 run=3
+matrix_size=1536
+threads=8
+checksum=b93dafc2091a2325
+elapsed_s=4.209885
+cpu_s=3.016510
+voluntary_switches=2
+involuntary_switches=327

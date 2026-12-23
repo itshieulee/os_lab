@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "evidence_version": 1,
+  "fingerprint": "7a32e138894dc067a5f644dbce26a750db629d2fda3b3d619df8bcd15eac966f",
+  "config": {
+    "schema_version": 2,
+    "profile": "E10",
+    "reference_machine_id": "hieu-i5-11400h-vmware",
+    "expected_vcpus": 4,
+    "repetitions": 5,
+    "warmups": 1,
+    "timeout_s": 120,
+    "runtime_budget_s": 1800,
+    "memory_budget_mib": 1024,
+    "seed": 42,
+    "resume": false,
+    "perf": false,
+    "affinity": null,
+    "compiler": "gcc",
+    "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+    "adapters": {
+      "matrix": {
+        "kind": "matrix",
+        "binary": "../os-week-4-tv2/TV2/matmul",
+        "baseline_binary": "./matmul_sequential",
+        "cpu_time_scope": "process CPU; excludes children"
+      }
+    },
+    "cases": [
+      {
+        "id": "E10-matrix-512",
+        "adapter": "matrix",
+        "workload": "matrix",
+        "size": 512,
+        "workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "backend": "pthread"
+      },
+      {
+        "id": "E10-matrix-1024",
+        "adapter": "matrix",
+        "workload": "matrix",
+        "size": 1024,
+        "workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "backend": "pthread"
+      },
+      {
+        "id": "E10-matrix-1536",
+        "adapter": "matrix",
+        "workload": "matrix",
+        "size": 1536,
+        "workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "backend": "pthread"
+      },
+      {
+        "id": "E10-matrix-2048",
+        "adapter": "matrix",
+        "workload": "matrix",
+        "size": 2048,
+        "workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "backend": "pthread"
+      }
+    ],
+    "attachments": {},
+    "smoke_results": "results/ref11400h-smoke-matrix-cpu4",
+    "pilot_results": "results/ref11400h-pilot-matrix-cpu4"
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-44-generic",
+    "os_release": {
+      "status": "ok",
+      "value": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+    },
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "visible_logical_cpus": 4,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "guest_visible_topology_and_caches": {
+      "status": "ok",
+      "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"45 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"4\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-3\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"GenuineIntel\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"141\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"4\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"5376.02\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities\"\n      },{\n         \"field\": \"Hypervisor vendor:\",\n         \"data\": \"VMware\"\n      },{\n         \"field\": \"Virtualization type:\",\n         \"data\": \"full\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"192 KiB (4 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"128 KiB (4 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"5 MiB (4 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"12 MiB (1 instance)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-3\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Unknown: Dependent on hypervisor status\"\n      },{\n         \"field\": \"Vulnerability Ghostwrite:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Mitigation; Aligned branch/return thunks\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Mitigation; PTE Inversion\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT Host state unknown\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Mitigation; PTI\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Old microcode:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Mitigation; IBRS\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Not affected\"\n      }\n   ]\n}\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "cpuinfo": {
+      "status": "ok",
+      "value": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 141\nmodel name\t: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz\nstepping\t: 1\nmicrocode\t: 0xffffffff\ncpu MHz\t\t: 2688.010\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 4\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 27\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs retbleed gds bhi spectre_v2_user its its_native_only\nbogomips\t: 5376.02\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 45 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 141\nmodel name\t: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz\nstepping\t: 1\nmicrocode\t: 0xffffffff\ncpu MHz\t\t: 2688.010\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 4\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 27\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs retbleed gds bhi spectre_v2_user its its_native_only\nbogomips\t: 5376.02\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 45 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 141\nmodel name\t: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz\nstepping\t: 1\nmicrocode\t: 0xffffffff\ncpu MHz\t\t: 2688.010\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 2\ncpu cores\t: 4\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 27\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs retbleed gds bhi spectre_v2_user its its_native_only\nbogomips\t: 5376.02\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 45 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 141\nmodel name\t: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz\nstepping\t: 1\nmicrocode\t: 0xffffffff\ncpu MHz\t\t: 2688.010\ncache size\t: 12288 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 3\ncpu cores\t: 4\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 27\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities\nbugs\t\t: cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs retbleed gds bhi spectre_v2_user its its_native_only\nbogomips\t: 5376.02\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 45 bits physical, 48 bits virtual\npower management:\n\n"
+    },
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "guest_visible_core_count": 4,
+    "guest_visible_package_count": 1,
+    "cache_sysfs": {
+      "status": "ok",
+      "values": [
+        {
+          "level": {
+            "status": "ok",
+            "value": "2\n"
+          },
+          "type": {
+            "status": "ok",
+            "value": "Unified\n"
+          },
+          "size": {
+            "status": "ok",
+            "value": "1280K\n"
+          },
+          "shared_cpu_list": {
+            "status": "ok",
+            "value": "0\n"
+          },
+          "coherency_line_size": {
+            "status": "ok",
+            "value": "64\n"
+          }
+        },
+        {
+          "level": {
+            "status": "ok",
+            "value": "1\n"
+          },
+          "type": {
+            "status": "ok",
+            "value": "Data\n"
+          },
+          "size": {
+            "status": "ok",
+            "value": "48K\n"
+          },
+          "shared_cpu_list": {
+            "status": "ok",
+            "value": "0\n"
+          },
+          "coherency_line_size": {
+            "status": "ok",
+            "value": "64\n"
+          }
+        },
+        {
+          "level": {
+            "status": "ok",
+            "value": "3\n"
+          },
+          "type": {
+            "status": "ok",
+            "value": "Unified\n"
+          },
+          "size": {
+            "status": "ok",
+            "value": "12288K\n"
+          },
+          "shared_cpu_list": {
+            "status": "ok",
+            "value": "0-3\n"
+          },
+          "coherency_line_size": {
+            "status": "ok",
+            "value": "64\n"
+          }
+        },
+        {
+          "level": {
+            "status": "ok",
+            "value": "1\n"
+          },
+          "type": {
+            "status": "ok",
+            "value": "Instruction\n"
+          },
+          "size": {
+            "status": "ok",
+            "value": "32K\n"
+          },
+          "shared_cpu_list": {
+            "status": "ok",
+            "value": "0\n"
+          },
+          "coherency_line_size": {
+            "status": "ok",
+            "value": "64\n"
+          }
+        }
+      ]
+    },
+    "memory": {
+      "status": "ok",
+      "value": "MemTotal:        3956080 kB\nMemFree:          246932 kB\nMemAvailable:    1881664 kB\nBuffers:           44052 kB\nCached:          1755076 kB\nSwapCached:        28104 kB\nActive:          1444244 kB\nInactive:        1673920 kB\nActive(anon):    1004408 kB\nInactive(anon):   337536 kB\nActive(file):     439836 kB\nInactive(file):  1336384 kB\nUnevictable:          16 kB\nMlocked:              16 kB\nSwapTotal:       3955708 kB\nSwapFree:        3382028 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               344 kB\nWriteback:             0 kB\nAnonPages:       1310108 kB\nMapped:           372048 kB\nShmem:             22904 kB\nKReclaimable:     125348 kB\nSlab:             344408 kB\nSReclaimable:     125348 kB\nSUnreclaim:       219060 kB\nKernelStack:       14752 kB\nPageTables:        45360 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5933748 kB\nCommitted_AS:    6636424 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       34620 kB\nVmallocChunk:          0 kB\nPercpu:           100352 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    141312 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           20460 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:         19764 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      159552 kB\nDirectMap2M:     2985984 kB\nDirectMap1G:     3145728 kB\n"
+    },
+    "available_memory_bytes": 1926823936,
+    "virtualization": {
+      "status": "ok",
+      "stdout": "vmware\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "physical_host_topology": {
+      "status": "unknown",
+      "reason": "Requires Member 1 verified host evidence"
+    },
+    "compiler": {
+      "status": "ok",
+      "stdout": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "declared_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+    "flags_status": "user-declared; binary does not prove build flags",
+    "optional_counters": {
+      "status": "per_run",
+      "reason": "See counters and perf_status in runs.jsonl"
+    }
+  },
+  "runtime_context": {
+    "machine": "hieu-i5-11400h-vmware",
+    "visible_vcpus": 4,
+    "effective_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "kernel": "7.0.0-44-generic"
+  },
+  "resource_preflight": {
+    "available": {
+      "mem_available_bytes": 1926823936,
+      "usable_bytes": 1926823936
+    },
+    "estimates": [
+      {
+        "case": "E10-matrix-512",
+        "estimated_group_bytes": 137363456,
+        "estimated_process_virtual_bytes": 137363456
+      },
+      {
+        "case": "E10-matrix-1024",
+        "estimated_group_bytes": 146800640,
+        "estimated_process_virtual_bytes": 146800640
+      },
+      {
+        "case": "E10-matrix-1536",
+        "estimated_group_bytes": 162529280,
+        "estimated_process_virtual_bytes": 162529280
+      },
+      {
+        "case": "E10-matrix-2048",
+        "estimated_group_bytes": 184549376,
+        "estimated_process_virtual_bytes": 184549376
+      }
+    ],
+    "limit_scope": "RLIMIT_AS is per-process virtual address space, not aggregate group memory; estimates are conservative and cannot reserve memory"
+  },
+  "binaries": {
+    "matrix:binary": {
+      "path": "/home/student/os-week-4-tv2/TV2/matmul",
+      "sha256": "a48e0bdcd96cbcd0b444f38452a9ce5650fca5bd42f5d1672bce8bf7b03b889c",
+      "bytes": 16808,
+      "sanitizer_markers_detected": false
+    },
+    "matrix:baseline_binary": {
+      "path": "/home/student/os-week-4/matmul_sequential",
+      "sha256": "92284afc23246bf7ceec8e15a6d2392ccaeeef60091b9d01235b4a5b0a61a321",
+      "bytes": 16560,
+      "sanitizer_markers_detected": false,
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-pthread",
+          "benchmark/baseline/matmul.c",
+          "-o",
+          "matmul_sequential",
+          "-lm"
+        ],
+        "sanitized": false,
+        "source_sha256": "7e0cd62baa283a72fa8586cd40993217879e5b56a20882a1fa66ef85f753346f",
+        "binary_sha256": "92284afc23246bf7ceec8e15a6d2392ccaeeef60091b9d01235b4a5b0a61a321",
+        "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+      }
+    }
+  },
+  "attachments": {},
+  "measurement_scope": "computation including workers; input initialization and verification excluded",
+  "started_utc": "2026-12-03T10:11:27Z"
+}

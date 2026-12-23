@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "profile": "E10",
+  "reference_machine_id": "hieu-i5-11400h-vmware",
+  "expected_vcpus": 4,
+  "repetitions": 5,
+  "warmups": 1,
+  "timeout_s": 120,
+  "runtime_budget_s": 1800,
+  "memory_budget_mib": 1024,
+  "seed": 42,
+  "resume": false,
+  "perf": false,
+  "affinity": null,
+  "compiler": "gcc",
+  "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+  "adapters": {
+    "matrix": {
+      "kind": "matrix",
+      "binary": "../os-week-4-tv2/TV2/matmul",
+      "baseline_binary": "./matmul_sequential",
+      "cpu_time_scope": "process CPU; excludes children"
+    }
+  },
+  "cases": [
+    {
+      "id": "E10-matrix-512",
+      "adapter": "matrix",
+      "workload": "matrix",
+      "size": 512,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread"
+    },
+    {
+      "id": "E10-matrix-1024",
+      "adapter": "matrix",
+      "workload": "matrix",
+      "size": 1024,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread"
+    },
+    {
+      "id": "E10-matrix-1536",
+      "adapter": "matrix",
+      "workload": "matrix",
+      "size": 1536,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread"
+    },
+    {
+      "id": "E10-matrix-2048",
+      "adapter": "matrix",
+      "workload": "matrix",
+      "size": 2048,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread"
+    }
+  ],
+  "attachments": {},
+  "smoke_results": "results/ref11400h-smoke-matrix-cpu4",
+  "pilot_results": "results/ref11400h-pilot-matrix-cpu4"
+}

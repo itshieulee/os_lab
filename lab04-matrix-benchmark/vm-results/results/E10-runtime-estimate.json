@@ -1,0 +1,58 @@
+{
+  "evidence": "pilot-based estimate, not measured target performance",
+  "estimates": [
+    {
+      "case_id": "E10-matrix-512",
+      "status": "estimated",
+      "predicted_case_s": 13.988366213098713,
+      "predicted_single_run_s": 0.27976732426197426,
+      "safety_factor": 2,
+      "pilot_outside_computation_s": 0.008071622999956196,
+      "creation_cycle_floor_s": 0,
+      "scope": "predicted whole-program runtime; computation and external overhead modeled separately",
+      "method": "No decrease below measured pilot runtime; scale computation and setup separately; no assumed parallel speedup",
+      "limitations": "Model estimate; caches, memory bandwidth, process startup and CPU allocation may change scaling",
+      "selected": true
+    },
+    {
+      "case_id": "E10-matrix-1024",
+      "status": "estimated",
+      "predicted_case_s": 75.19522898639576,
+      "predicted_single_run_s": 1.5039045797279154,
+      "safety_factor": 2,
+      "pilot_outside_computation_s": 0.008071622999956196,
+      "creation_cycle_floor_s": 0,
+      "scope": "predicted whole-program runtime; computation and external overhead modeled separately",
+      "method": "No decrease below measured pilot runtime; scale computation and setup separately; no assumed parallel speedup",
+      "limitations": "Model estimate; caches, memory bandwidth, process startup and CPU allocation may change scaling",
+      "selected": true
+    },
+    {
+      "case_id": "E10-matrix-1536",
+      "status": "estimated",
+      "predicted_case_s": 212.4832345208925,
+      "predicted_single_run_s": 4.24966469041785,
+      "safety_factor": 2,
+      "pilot_outside_computation_s": 0.008071622999956196,
+      "creation_cycle_floor_s": 0,
+      "scope": "predicted whole-program runtime; computation and external overhead modeled separately",
+      "method": "No decrease below measured pilot runtime; scale computation and setup separately; no assumed parallel speedup",
+      "limitations": "Model estimate; caches, memory bandwidth, process startup and CPU allocation may change scaling",
+      "selected": true
+    },
+    {
+      "case_id": "E10-matrix-2048",
+      "status": "estimated",
+      "predicted_case_s": 454.7150290175903,
+      "predicted_single_run_s": 9.094300580351806,
+      "safety_factor": 2,
+      "pilot_outside_computation_s": 0.008071622999956196,
+      "creation_cycle_floor_s": 0,
+      "scope": "predicted whole-program runtime; computation and external overhead modeled separately",
+      "method": "No decrease below measured pilot runtime; scale computation and setup separately; no assumed parallel speedup",
+      "limitations": "Model estimate; caches, memory bandwidth, process startup and CPU allocation may change scaling",
+      "selected": true
+    }
+  ],
+  "remaining_predicted_budget_s": 1043.6181412620228
+}

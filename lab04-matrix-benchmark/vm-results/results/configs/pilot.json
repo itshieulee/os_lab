@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "profile": "pilot",
+  "reference_machine_id": "group-reference-i5-1135G7",
+  "expected_vcpus": 4,
+  "repetitions": 3,
+  "warmups": 1,
+  "timeout_s": 30,
+  "runtime_budget_s": 180,
+  "memory_budget_mib": 1024,
+  "seed": 42,
+  "resume": false,
+  "perf": false,
+  "affinity": null,
+  "compiler": "gcc",
+  "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+  "adapters": {
+    "extension": {
+      "kind": "extension",
+      "binary": "./extension/workload",
+      "baseline_binary": "./extension/workload",
+      "cpu_time_scope": "parent plus waited-for children; computation interval"
+    }
+  },
+  "cases": [
+    {
+      "id": "triad-262144-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65536-pthread-16-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65536,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-262144-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65536-fork-16-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65536,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65536-pthread-16-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65536,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "independent"
+    },
+    {
+      "id": "triad-262144-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65536-seq-16-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65536,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-65536-seq-16-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 65536,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "independent"
+    },
+    {
+      "id": "startup-65-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "seq",
+      "workers": [
+        1
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "startup-65-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "pthread",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "startup-65-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "fork",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    }
+  ],
+  "attachments": {}
+}
