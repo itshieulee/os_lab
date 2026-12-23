@@ -1,0 +1,22 @@
+{
+  "question": "How do workload characteristics and computational intensity affect parallel scalability, resource utilization, and optimal workers under fixed CPU resources?",
+  "controls": ["Same physical reference machine and Ubuntu VM", "Same compiler/flags per workload", "Fixed memory allocation except deliberate working-set scaling", "Identical input for matched comparisons", "Fixed CPU allocation per run directory", "Warmups separate from measured trials", "Seeded randomized trial ordering", "No sanitizer binaries for performance"],
+  "targeted_experiments": [
+    {"factor":"Matrix size", "levels":[65,512,1024,1536,2048,3072,4096], "config":"matrix-scaling.json"},
+    {"factor":"Workers", "levels":[1,2,4,8], "constraint":"Hold workload/input/CPU allocation fixed"},
+    {"factor":"Triad array elements", "levels":[1024,32768,262144,4194304,16777216], "constraint":"Record actual cache metadata; do not assume which level fits"},
+    {"factor":"Intensity iterations", "levels":[1,4,16,64,256], "elements":262144, "chains":["dependent","independent"]},
+    {"factor":"Execution model", "levels":["pthread","fork"], "constraint":"Compare only matching workload/size/chain/iterations/repetitions"},
+    {"factor":"CPU allocation", "levels":[1,2,4], "constraint":"Separate manually configured VM sessions; no cross-OS comparison"}
+  ],
+  "hypotheses": [
+    {"claim":"Larger workloads amortize worker creation", "evidence_needed":"Matched small/large input speedup and per-backend timings", "status":"awaiting reference-machine measurements"},
+    {"claim":"Compute and memory workloads scale differently", "evidence_needed":"Matched CPU allocations with elapsed, CPU time, GFLOP/s and nominal bandwidth", "status":"awaiting reference-machine measurements"},
+    {"claim":"Memory bandwidth saturates before all logical CPUs are utilized", "evidence_needed":"Nominal bandwidth plateau plus compatible hardware memory-traffic evidence; elapsed alone insufficient", "status":"awaiting reference-machine measurements"},
+    {"claim":"Oversubscription reduces parallel efficiency", "evidence_needed":"Workers above visible CPU allocation, elapsed variability and scheduling measurements", "status":"awaiting reference-machine measurements"},
+    {"claim":"Thread/process differences depend on workload", "evidence_needed":"Matched backend trials with equivalent parent-plus-child accounting", "status":"awaiting reference-machine measurements"},
+    {"claim":"Optimal workers depend on workload and CPU allocation", "evidence_needed":"Minimum median with IQR context across tested worker counts", "status":"awaiting reference-machine measurements"}
+  ],
+  "finding_template": {"hypothesis":null, "direct_evidence":[], "interpretation":null, "unverified_hypotheses":[], "limitations":[], "supported":"not assessed"},
+  "limitations": ["No final experimental data available in this environment", "VM vCPUs need not be dedicated cores", "Dependent arithmetic measures latency as well as computation", "Nominal memory traffic is not measured DRAM traffic", "Pilot extrapolation does not model cache transitions or assume parallel speedup", "Synthetic unit-test fixtures are never research evidence"]
+}

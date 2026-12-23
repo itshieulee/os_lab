@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+/results/
+/analysis/
+/matmul
+/matmul_process
+/matmul_sequential
+/matmul_sequential.build.json
+/extension/workload
+/extension/workload.build.json
+/extension/workload-sanitized*

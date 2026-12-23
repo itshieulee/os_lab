@@ -1,0 +1,100 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "reference_performance_experiments": "not executed",
+  "linux_validation": "blocked",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\pc\\miniconda3\\python.exe",
+        "-W",
+        "ignore::DeprecationWarning",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "tests_run": 38,
+      "skipped": 9,
+      "failures": 0,
+      "errors": 0,
+      "passed": 29,
+      "stdout": "",
+      "stderr": "test_bad_measurements (test_runner.RunnerTests.test_bad_measurements) ... ok\ntest_complete_run_and_checksum_rejection (test_runner.RunnerTests.test_complete_run_and_checksum_rejection) ... ok\ntest_config (test_runner.RunnerTests.test_config) ... ok\ntest_cpu_guard (test_runner.RunnerTests.test_cpu_guard) ... ok\ntest_execution (test_runner.RunnerTests.test_execution) ... ok\ntest_parse (test_runner.RunnerTests.test_parse) ... ok\ntest_run_records_and_baseline_blocking (test_runner.RunnerTests.test_run_records_and_baseline_blocking) ... ok\ntest_unavailable_probe (test_runner.RunnerTests.test_unavailable_probe) ... ok\ntest_validation (test_runner.RunnerTests.test_validation) ... ok\ntest_common_baseline_intensity_and_recommendation (test_stabilization.StabilizationTests.test_common_baseline_intensity_and_recommendation) ... ok\ntest_memory_limit_preflight (test_stabilization.StabilizationTests.test_memory_limit_preflight) ... ok\ntest_missing_raw_invalid_task_and_checksum (test_stabilization.StabilizationTests.test_missing_raw_invalid_task_and_checksum) ... ok\ntest_official_binary_mismatch (test_stabilization.StabilizationTests.test_official_binary_mismatch) ... ok\ntest_pilot_estimates_and_rejections (test_stabilization.StabilizationTests.test_pilot_estimates_and_rejections) ... ok\ntest_portable_results_and_analysis (test_stabilization.StabilizationTests.test_portable_results_and_analysis) ... ok\ntest_prerequisite_cpu_affinity_and_identity (test_stabilization.StabilizationTests.test_prerequisite_cpu_affinity_and_identity) ... ok\ntest_process_pilot (test_stabilization.StabilizationTests.test_process_pilot) ... ok\ntest_binary_identity_and_sanitizer_markers (test_suite.SuiteTests.test_binary_identity_and_sanitizer_markers) ... ok\ntest_budget_exhaustion (test_suite.SuiteTests.test_budget_exhaustion) ... ok\ntest_invalid_config (test_suite.SuiteTests.test_invalid_config) ... ok\ntest_official_grid_validation (test_suite.SuiteTests.test_official_grid_validation) ... ok\ntest_perf_unavailable (test_suite.SuiteTests.test_perf_unavailable) ... ok\ntest_plan (test_suite.SuiteTests.test_plan) ... ok\ntest_process_and_extension_parsing (test_suite.SuiteTests.test_process_and_extension_parsing) ... ok\ntest_profiles (test_suite.SuiteTests.test_profiles) ... ok\ntest_resume_and_failed_recovery (test_suite.SuiteTests.test_resume_and_failed_recovery) ... ok\ntest_runtime_estimate (test_suite.SuiteTests.test_runtime_estimate) ... ok\ntest_statistics_and_baselines (test_suite.SuiteTests.test_statistics_and_baselines) ... ok\ntest_template_import (test_suite.SuiteTests.test_template_import) ... ok\ntest_allocation_failure (test_workloads.WorkloadTests.test_allocation_failure) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_invalid_arguments (test_workloads.WorkloadTests.test_invalid_arguments) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_iterations (test_workloads.WorkloadTests.test_iterations) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_matrix_process_adapter (test_workloads.WorkloadTests.test_matrix_process_adapter) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_startup_modes (test_workloads.WorkloadTests.test_startup_modes) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_timeout_descendants_gone (test_workloads.WorkloadTests.test_timeout_descendants_gone) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_timeout_process_group (test_workloads.WorkloadTests.test_timeout_process_group) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_uneven_and_single_worker (test_workloads.WorkloadTests.test_uneven_and_single_worker) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\ntest_worker_creation_and_child_failure (test_workloads.WorkloadTests.test_worker_creation_and_child_failure) ... skipped 'Requires Linux pthread/fork/mmap toolchain'\n\n----------------------------------------------------------------------\nRan 38 tests in 8.027s\n\nOK (skipped=9)\n",
+      "duration_s": 13.43722069999967
+    },
+    {
+      "command": [
+        "wsl",
+        "--list",
+        "--quiet"
+      ],
+      "exit_code": 4294967295,
+      "status": "failed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "A\u0000c\u0000c\u0000e\u0000s\u0000s\u0000 \u0000i\u0000s\u0000 \u0000d\u0000e\u0000n\u0000i\u0000e\u0000d\u0000.\u0000 \u0000\n\u0000\n\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000E\u0000n\u0000u\u0000m\u0000e\u0000r\u0000a\u0000t\u0000e\u0000D\u0000i\u0000s\u0000t\u0000r\u0000o\u0000s\u0000/\u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000/\u0000E\u0000_\u0000A\u0000C\u0000C\u0000E\u0000S\u0000S\u0000D\u0000E\u0000N\u0000I\u0000E\u0000D\u0000\n\u0000\n\u0000",
+      "stderr": "",
+      "duration_s": 0.12031329999990703
+    },
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.OSType}}"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "tests_run": null,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": null,
+      "stdout": "\n",
+      "stderr": "WARNING: Error loading config file: open C:\\Users\\pc\\.docker\\config.json: Access is denied.\nerror during connect: in the default daemon configuration on Windows, the docker client must be run with elevated privileges to connect: Get \"http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.51/info\": open //./pipe/docker_engine: The system cannot find the file specified.\n",
+      "duration_s": 3.350024200000007
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-pthread",
+        "extension/workload.c"
+      ],
+      "status": "not_executed",
+      "exit_code": null,
+      "reason": "No accessible Linux environment; Windows GCC is not a Linux validation substitute"
+    },
+    {
+      "command": [
+        "BENCH_SANITIZE=1",
+        "C:\\Users\\pc\\miniconda3\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "benchmark",
+        "-p",
+        "test_workloads.py"
+      ],
+      "status": "not_executed",
+      "exit_code": null,
+      "reason": "ASan/UBSan Linux backend validation awaits Linux"
+    }
+  ],
+  "git_merge": "pending if .git is still read-only; see main_snapshot.json"
+}

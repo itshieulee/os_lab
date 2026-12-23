@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <time.h>
+
+typedef struct {
+    long long points;
+    unsigned int seed;
+    long long local_count;
+} ThreadData;
+
+void *monte_carlo_local(void *arg) {
+    ThreadData *data = (ThreadData *)arg;
+    long long count = 0;
+    unsigned int seed = data->seed;
+
+    for (long long i = 0; i < data->points; i++) {
+        double x = (double)rand_r(&seed) / RAND_MAX * 2.0 - 1.0;
+        double y = (double)rand_r(&seed) / RAND_MAX * 2.0 - 1.0;
+        if (x * x + y * y <= 1.0) count++;
+    }
+    data->local_count = count;
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    if (argc < 3) {
+        printf("Usage: %s <num_points> <num_threads>\n", argv[0]);
+        return 1;
+    }
+    long long num_points = atoll(argv[1]);
+    int num_threads = atoi(argv[2]);
+
+    pthread_t *threads = malloc(num_threads * sizeof(pthread_t));
+    ThreadData *tdata = malloc(num_threads * sizeof(ThreadData));
+    long long base_points = num_points / num_threads;
+    long long remainder = num_points % num_threads;
+
+    for (int i = 0; i < num_threads; i++) {
+        tdata[i].points = base_points + (i < remainder ? 1 : 0);
+        tdata[i].seed = 42 + i;
+        tdata[i].local_count = 0;
+    }
+
+    struct timespec start, end;
+    clock_gettime(CLOCK_MONOTONIC, &start);
+
+    for (int i = 0; i < num_threads; i++)
+        pthread_create(&threads[i], NULL, monte_carlo_local, &tdata[i]);
+
+    long long total_in_circle = 0;
+    for (int i = 0; i < num_threads; i++) {
+        pthread_join(threads[i], NULL);
+        total_in_circle += tdata[i].local_count;
+    }
+
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    double elapsed = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
+    double pi = 4.0 * (double)total_in_circle / (double)num_points;
+    printf("PI=%.6f TIME=%.6f\n", pi, elapsed);
+
+    free(threads);
+    free(tdata);
+    return 0;
+}

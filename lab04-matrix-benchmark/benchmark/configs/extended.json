@@ -1,0 +1,556 @@
+{
+  "schema_version": 2,
+  "profile": "extended",
+  "reference_machine_id": "SET_REFERENCE_MACHINE",
+  "expected_vcpus": 1,
+  "repetitions": 3,
+  "warmups": 1,
+  "timeout_s": 90,
+  "runtime_budget_s": 1800,
+  "memory_budget_mib": 2048,
+  "seed": 42,
+  "resume": false,
+  "perf": false,
+  "affinity": null,
+  "compiler": "gcc",
+  "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+  "adapters": {
+    "extension": {
+      "kind": "extension",
+      "binary": "./extension/workload",
+      "baseline_binary": "./extension/workload",
+      "cpu_time_scope": "parent plus waited-for children; computation interval"
+    }
+  },
+  "cases": [
+    {
+      "id": "triad-1024-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 1024,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-32768-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 32768,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-262144-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-4194304-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 4194304,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-16777216-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 16777216,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-1-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-pthread-4-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 4,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-4-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 4,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-pthread-16-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-16-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-pthread-64-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 64,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-64-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 64,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-pthread-256-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 256,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-pthread-256-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "pthread",
+      "kernel_repetitions": 4,
+      "iterations": 256,
+      "chain": "independent"
+    },
+    {
+      "id": "triad-262144-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-fork-64-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork",
+      "kernel_repetitions": 4,
+      "iterations": 64,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-1024-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 1024,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-32768-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 32768,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-262144-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-4194304-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 4194304,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "triad-16777216-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "triad",
+      "size": 16777216,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-1-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 1,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-seq-4-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 4,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-4-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 4,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-seq-16-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-16-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 16,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-seq-64-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 64,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-64-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 64,
+      "chain": "independent"
+    },
+    {
+      "id": "intensity-262144-seq-256-dependent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 256,
+      "chain": "dependent"
+    },
+    {
+      "id": "intensity-262144-seq-256-independent",
+      "adapter": "extension",
+      "workload": "intensity",
+      "size": 262144,
+      "workers": [
+        1
+      ],
+      "backend": "seq",
+      "kernel_repetitions": 4,
+      "iterations": 256,
+      "chain": "independent"
+    },
+    {
+      "id": "startup-65-seq-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "seq",
+      "workers": [
+        1
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "startup-65-pthread-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "pthread",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    },
+    {
+      "id": "startup-65-fork-1-dependent",
+      "adapter": "extension",
+      "workload": "startup",
+      "size": 65,
+      "backend": "fork",
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "kernel_repetitions": 20,
+      "iterations": 1,
+      "chain": "dependent"
+    }
+  ],
+  "attachments": {}
+}

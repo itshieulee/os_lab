@@ -1,0 +1,92 @@
+{
+  "member_1": {
+    "required": [
+      "Reference-machine identity",
+      "Verified physical CPU topology",
+      "Cache hierarchy and virtualization context"
+    ],
+    "interface": "config.attachments.hardware = path to teammate JSON; runner hashes and embeds its content",
+    "status": "awaiting teammate resource",
+    "cache_marker_contract": {
+      "cache_capacities": [
+        {
+          "bytes": "positive integer",
+          "level": "L1/L2/L3",
+          "verified": true,
+          "scope": "guest-visible"
+        }
+      ]
+    }
+  },
+  "member_2": {
+    "interface": "BINARY MATRIX_SIZE THREADS",
+    "adapter_kind": "matrix",
+    "required_stdout": [
+      "matrix_size",
+      "threads",
+      "checksum",
+      "elapsed_s",
+      "cpu_s",
+      "voluntary_switches",
+      "involuntary_switches"
+    ],
+    "required": [
+      "Official pthread executable",
+      "Exact build command",
+      "Trusted sequential baseline executable"
+    ],
+    "status": "Current official source is sequential; matrix multiworker experiments await teammate implementation"
+  },
+  "member_3": {
+    "interface": "BINARY MATRIX_SIZE WORKERS",
+    "adapter_kind": "process",
+    "required_stdout": [
+      "matrix_size",
+      "workers",
+      "checksum",
+      "elapsed_s",
+      "cpu_s",
+      "voluntary_switches",
+      "involuntary_switches"
+    ],
+    "cpu_time_scope": "Source inspected: parent CLOCK_PROCESS_CPUTIME_ID delta plus waited-child user/system rusage; runtime validation pending",
+    "status": "Source and Makefile integrated from main 4b810be0902e8340759de465aa44f57ba5f75b01 as exact snapshot; history merge blocked by read-only .git; executable validation N=65 pending Linux",
+    "profiles": [
+      "smoke-process.json",
+      "pilot-process.json",
+      "process-matrix.json"
+    ]
+  },
+  "member_4": {
+    "required": [
+      "Actual Ubuntu VM allocations 1/2/4 vCPUs",
+      "CPU scheduling results and environment evidence"
+    ],
+    "interface": "config.attachments.scheduling = path to teammate JSON; results_template.csv can be imported separately",
+    "constraint": "Affinity recorded separately; does not stand in for VM CPU allocation",
+    "status": "awaiting teammate resource"
+  },
+  "output_contract": {
+    "format": "UTF-8 unique key=value lines on stdout; diagnostics on stderr; zero exit required",
+    "checksum": "Exactly 16 hexadecimal digits, stable for identical input",
+    "times": "Finite nonnegative seconds, with declared computation boundary",
+    "counts": "Nonnegative integers",
+    "extension_interface": "workload triad|intensity|startup seq|pthread|fork ELEMENTS WORKERS KERNEL_REPETITIONS ITERATIONS dependent|independent",
+    "unknown_metrics": "Explicit unavailable/not_collected status; no fabricated values"
+  },
+  "independent_resources": [
+    "extension/workload.c",
+    "benchmark/build.py",
+    "benchmark/runner.py",
+    "benchmark/plan.py",
+    "benchmark/analyze.py",
+    "benchmark/configs/smoke.json",
+    "benchmark/configs/pilot.json",
+    "benchmark/configs/extended.json"
+  ],
+  "trusted_baseline": {
+    "source": "benchmark/baseline/matmul.c",
+    "normalized_sha256": "7e0cd62baa283a72fa8586cd40993217879e5b56a20882a1fa66ef85f753346f",
+    "build": "python3 benchmark/build.py --baseline"
+  }
+}

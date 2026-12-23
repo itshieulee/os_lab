@@ -1,0 +1,13 @@
+vcpus,threads,elapsed_s_run1,elapsed_s_run2,elapsed_s_run3,median_elapsed_s,median_cpu_s,median_voluntary_switches,median_involuntary_switches,speedup,checksum
+1,1,,,,,,,,,
+1,2,,,,,,,,,
+1,4,,,,,,,,,
+1,8,,,,,,,,,
+2,1,,,,,,,,,
+2,2,,,,,,,,,
+2,4,,,,,,,,,
+2,8,,,,,,,,,
+4,1,,,,,,,,,
+4,2,,,,,,,,,
+4,4,,,,,,,,,
+4,8,,,,,,,,,

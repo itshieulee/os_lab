@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "profile": "pilot",
+  "reference_machine_id": "SET_REFERENCE_MACHINE",
+  "expected_vcpus": 1,
+  "repetitions": 3,
+  "warmups": 1,
+  "timeout_s": 90,
+  "runtime_budget_s": 1800,
+  "memory_budget_mib": 2048,
+  "seed": 42,
+  "resume": false,
+  "perf": false,
+  "affinity": null,
+  "compiler": "gcc",
+  "compiler_flags": "matrix: -std=c11 -O2 -Wall -Wextra -Wpedantic -pthread; extension: same plus -ffp-contract=off",
+  "adapters": {
+    "process": {
+      "kind": "process",
+      "binary": "./matmul_process",
+      "baseline_binary": "./matmul_sequential",
+      "cpu_time_scope": "parent process CPU plus waited-child user/system CPU; computation interval"
+    },
+    "sequential": {
+      "kind": "matrix",
+      "binary": "./matmul_sequential",
+      "baseline_binary": "./matmul_sequential",
+      "cpu_time_scope": "process CPU; no children"
+    }
+  },
+  "cases": [
+    {
+      "id": "matrix-65",
+      "adapter": "process",
+      "workload": "matrix",
+      "size": 65,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork"
+    },
+    {
+      "id": "matrix-process-512",
+      "adapter": "process",
+      "workload": "matrix",
+      "size": 512,
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "backend": "fork"
+    },
+    {
+      "id": "matrix-65-seq",
+      "adapter": "sequential",
+      "workload": "matrix",
+      "size": 65,
+      "workers": [
+        1
+      ],
+      "backend": "seq"
+    },
+    {
+      "id": "matrix-process-512-seq",
+      "adapter": "sequential",
+      "workload": "matrix",
+      "size": 512,
+      "workers": [
+        1
+      ],
+      "backend": "seq"
+    }
+  ],
+  "attachments": {}
+}

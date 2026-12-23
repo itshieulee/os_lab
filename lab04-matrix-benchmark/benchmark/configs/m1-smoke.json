@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "binary": "./matmul",
+  "baseline_binary": "./matmul",
+  "matrix_sizes": [65],
+  "workers": [1],
+  "repetitions": 1,
+  "expected_vcpus": 1,
+  "timeout_s": 10,
+  "compiler": "gcc",
+  "compiler_flags": "-std=c11 -O2 -Wall -Wextra -Wpedantic -pthread",
+  "cpu_time_scope": "whole process, excludes child processes"
+}

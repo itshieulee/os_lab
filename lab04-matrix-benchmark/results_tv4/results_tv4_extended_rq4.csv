@@ -1,0 +1,7 @@
+experiment,scenario,vcpu,threads,matrix_size,checksum,median_elapsed_s,median_cpu_s,median_voluntary_switches,median_involuntary_switches
+E08a,CPU Affinity: Pin 1 vCPU (taskset -c 0),4,4,1536,b93dafc2091a2325,3.295638,3.18491,3,1520
+E08b,"CPU Affinity: Pin 2 vCPUs (taskset -c 0,1)",4,4,1536,b93dafc2091a2325,1.760117,3.457573,2,579
+E07,Baseline: Unrestricted (4 vCPUs),4,4,1536,b93dafc2091a2325,1.423145,3.122649,2,84
+E08c,Heavy Oversubscription (16 threads),4,16,1536,b93dafc2091a2325,1.155967,3.277847,4,173
+E08c,Heavy Oversubscription (32 threads),4,32,1536,b93dafc2091a2325,1.063844,3.393356,6,260
+E09,Background CPU Load (2 bg workers + 4 thr),4,4,1536,b93dafc2091a2325,1.581397,3.05715,3,91
